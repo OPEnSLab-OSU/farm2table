@@ -24,7 +24,7 @@ function App() {
   return (
     <main>
       <h1>Farm2Table</h1>
-      <h3>Hello World!</h3>
+      <h3>Hello Dev World!</h3>
       <div>
       <img src={toothlessGif} alt="Loading animation" />
       </div>
