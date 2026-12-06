@@ -1,31 +1,22 @@
 # Farm2Table — Requirements
 
 **Project:** Farm2Table — Interactive IoT WebApp for Agriculture and Education  
-**Status:** Draft / Planning  
-**Last Updated:** 2026-11-01
+**Status:** Active Development - Repo Checkpoint 2
+**Last Updated:** 2026-12-06
 
 ## 1. Problem Statement
 
-Agricultural and environmental research sites collect large
-amounts of sensor data, including soil moisture, rainfall,
-temperature, solar radiation, and wind measurements.
+Agricultural and environmental research sites collect large amounts of sensor data, including soil moisture, rainfall, temperature, solar radiation, and wind measurements.
 
-Although this data is available, exploring relationships
-between sensors, locations, and time can be difficult,
-especially for non-technical users.
+Although this data is available, exploring relationships between sensors, locations, and time can be difficult, especially for non-technical users.
 
-Farm2Table aims to provide an interactive web application
-where users can navigate a landscape, select sensor stations,
-view current conditions, analyze historical measurements,
-and compare environmental variables.
+Farm2Table aims to provide an interactive web application where users can navigate a landscape, select sensor stations, view current conditions, analyze historical measurements, and compare environmental variables.
 
 The intended navigation flow is:
 
 **Landscape → Station → Sensor → Time Series**
 
-The application builds on the existing Ear2Earth platform,
-with a stronger focus on geographic exploration and
-agricultural education.
+Farm2Table is developed as an independent web application. The existing Ear2Earth project serves as a reference for understanding sensor data retrieval and visualization, with Farm2Table focusing on geographic exploration and agricultural education.
 
 ## 2. Functional Requirements
 
@@ -150,6 +141,7 @@ agricultural education.
 
 ## 4. Constraints
 
+- The application has read-only access to the partner's MongoDB database.
 - Farm2Table builds on the existing Ear2Earth project.
 - The project depends on access to environmental sensor
   data and metadata provided by the partner.
@@ -159,10 +151,10 @@ agricultural education.
   OPEnS Lab infrastructure supported by Sarvesh.
 - The final application framework has not yet been
   confirmed by the team.
-- Development is planned to move from the temporary
-  team repository to Chet's repository.
+- Database credentials must remain confidential and must not
+  be exposed to the frontend or committed to GitHub.
 - The project must fit the CS46X capstone schedule.
-
+  
 ## 5. Success Metrics
 
 The initial application will be considered successful
@@ -205,26 +197,41 @@ initial-release requirements.
 
 ## 8. Open Questions
 
-1. Which stations and sensors will be available?
-2. What is the exact MongoDB data structure?
-3. Which frontend and backend frameworks will be used?
-4. How should soil depth and sensor metadata be represented?
-5. What performance targets should the application meet?
-6. Which datasets can be used for development and testing?
-7. Which features should be prioritized after interviews?
-8. How will the team validate the application with users?
+1. Which stations and sensors should be prioritized for the
+   initial release?
+2. How should soil depth and additional sensor metadata be represented?
+3. What performance targets should the application meet?
+4. How should missing and stale measurements be visualized?
+5. How will the team validate the application with real users?
+6. What are the final production hosting and deployment requirements?
 
 ## 9. Current Implementation Status
 
-As of Repo Checkpoint 1, Farm2Table is in the planning
-and initial setup stage.
+As of Repo Checkpoint 2, Farm2Table has a working frontend
+and backend implementation using React, Vite, Node.js,
+Express, and MongoDB.
 
-The repository contains project documentation, RFCs,
-sprint notes, and preliminary backend configuration.
+The current implementation supports station selection,
+dynamic sensor discovery, latest sensor values, and
+historical time-series visualization using Plotly.
 
-The interactive map, station dashboards, and time-series
-interface have not yet been implemented.
+| Requirement | Status | Current Implementation |
+| --- | --- | --- |
+| FR1 — Interactive Map | Partial | Station selection is available through a dropdown. Geographic map navigation is pending. |
+| FR2 — Station Dashboard | Partial | Users can select sensors and view their latest measurements. Full station status and communication details are pending. |
+| FR3 — Spatial Data Exploration | Not implemented | Cross-station geographic visualization is pending. |
+| FR4 — Time-Series Visualization | Partial | Interactive Plotly charts and predefined time ranges are implemented. Custom dates, gap handling, and multiple-variable comparison are pending. |
+| FR5 — Sensor Metadata | Partial | Dynamic sensor discovery, sensor names, measurement variables, and available units are supported. Depth and deployment metadata visualization are pending. |
+| FR6 — Data Comparison | Not implemented | Multiple-series comparison is pending. |
+| FR7 — Data Export | Not implemented | Chart image export is available, but measurement data export is pending. |
 
-These requirements describe the intended product and
-will be updated as development and stakeholder feedback
-progress.
+Backend translation and sensor metadata behavior are covered
+by automated tests in `backend/tests/translate.test.js`,
+including timestamp normalization, unit parsing, sensor
+discovery, latest measurements, and missing or invalid values.
+
+The repository also contains sample datasets, development
+scripts, and GitHub Actions CI configuration.
+
+Remaining requirements will be implemented and validated
+during the winter and spring terms.
