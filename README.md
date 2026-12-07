@@ -16,13 +16,13 @@ Checkpoint 2: Active Development
 - Interactive time-series charts using Plotly.
 - Historical data retrieval and timeline selection.
 - Backend API endpoints.
+- Cross-station data comparison.
 - Automated tests and GitHub Actions CI.
 
 ### Planned Features
 
 - Interactive geographic map.
 - Detailed station dashboards.
-- Cross-station data comparison.
 - Additional sensor metadata visualization.
 - Measurement data export.
 - Performance optimization for large datasets.
