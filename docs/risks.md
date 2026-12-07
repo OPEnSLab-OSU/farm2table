@@ -3,27 +3,37 @@
 This document tracks risks that may affect the development
 and delivery of Farm2Table.
 
-**Last Updated:** November 20, 2026
+**Last Updated:** 2026-12-06
+
+## Risk Summary
+
+| Rank | Risk | Type | Owner | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Delays in frontend design and integration | Technical | Annika Etchison | Open |
+| 2 | Performance with large sensor datasets | Technical | Aron Meraz | Open |
+| 3 | Production deployment and hosting | Technical | TBD | Pending verification |
+| 4 | Lack of database access | Technical | Thao Nguyen | Closed |
 
 ## Risk 1: Delays in Frontend Design and Integration
 
 - **Status:** Open
 - **Priority:** High
-- **Identified:** November 20, 2026
-- **Owner:** Farm2Table Team
+- **Type:** Technical
+- **Identified:** 2026-11-20
+- **Owner:** Annika Etchison
 
 ### Description
 
-Although backend data retrieval, dynamic sensor selection,
-and interactive Plotly graphs have been implemented, the
-final Figma design has not yet been approved by the project
-partner.
+Backend data retrieval, dynamic sensor selection,
+and interactive Plotly graphs have been implemented.
+However, final partner approval of the Figma design
+has not been confirmed.
 
 ### Impact
 
-Delays in finalizing the frontend design could result in
-additional development effort and delay the delivery of
-an integrated application.
+Delays in finalizing the frontend design could result
+in additional development effort and delay the delivery
+of an integrated application.
 
 ### Mitigation
 
@@ -34,18 +44,19 @@ an integrated application.
 
 ### Decision Needed
 
-The team and project partner must review, finalize, and
-approve the Figma design so that frontend development
-can proceed with agreed-upon design requirements.
+Confirm partner approval of the Figma design and
+establish the final frontend requirements.
 
-**Needed by:** December 4, 2026.
+**Original deadline:** 2026-12-04\
+**Revised deadline:** Pending partner confirmation.
 
 ## Risk 2: Performance with Large Sensor Datasets
 
 - **Status:** Open
 - **Priority:** Medium
-- **Identified:** November 20, 2026
-- **Owner:** Farm2Table Team
+- **Type:** Technical
+- **Identified:** 2026-11-20
+- **Owner:** Aron Meraz
 
 ### Description
 
@@ -63,22 +74,69 @@ particularly on the planned touchscreen kiosk.
 - Optimize historical data queries.
 - Conduct performance testing with larger datasets.
 
-## Risk 3: Lack of Database Access
+## Risk 3: Production Deployment and Hosting
 
-- **Status:** Resolved
+- **Status:** Pending verification
 - **Priority:** High
-- **Identified:** October 25, 2026
-- **Resolved:** November 19, 2026
-- **Owner:** Farm2Table Team
+- **Type:** Technical
+- **Identified:** 2026-12-06
+- **Owner:** TBD
+
+### Description
+
+Production deployment depends on hosting infrastructure,
+environment configuration, and secure access to MongoDB.
+
+### Impact
+
+Deployment or configuration issues could prevent users
+from accessing the application in production.
+
+### Mitigation
+
+- Confirm the production hosting environment.
+- Verify the production URL and deployment workflow.
+- Configure environment variables securely.
+- Document deployment and rollback procedures.
+- Test changes before deploying to production.
+
+## Risk 4: Lack of Database Access
+
+- **Status:** Closed
+- **Original Priority:** High
+- **Type:** Technical
+- **Identified:** 2026-10-25
+- **Resolved:** 2026-11-19
+- **Owner:** Thao Nguyen
 
 ### Resolution
 
-Database access has been established, and the project
-partner has populated MongoDB with synthetic sensor data.
+Database access has been established through communication
+with Rory. The MongoDB connection string was shared
+securely through Signal.
+
 The team has successfully implemented and tested sensor
 data retrieval, dynamic sensor discovery, and historical
-data visualization.
+data visualization using synthetic sensor data.
 
-## Other Risks
+An `.env.example` file provides configuration guidance
+without exposing database credentials in the repository.
 
-Additional risks will be documented as they are identified.
+## External Prerequisites
+
+| External Prerequisite | Who Asked | Asked On | Status |
+| --- | --- | --- | --- |
+| MongoDB database access | Thao Nguyen | TBD | Granted |
+| Synthetic sensor dataset | TBD | TBD | Granted |
+| Partner approval of Figma design | Annika Etchison | TBD | Pending confirmation |
+| Production hosting and deployment access | TBD | TBD | Pending verification |
+
+## Risk Management Process
+
+- Review the risk register during each sprint.
+- Assign an individual owner to every identified risk.
+- Update risk status when new information becomes available.
+- Track external prerequisites until they are resolved.
+- Escalate unresolved blockers to the project partner or TA.
+
+This document serves as the project's central risk register.
