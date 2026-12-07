@@ -6,19 +6,20 @@
 | Field | Value |
 | --- | --- |
 | Author |Annika Etchison |
-| Date | 2026-10-25 |
+| Date | 2026-11-22 |
 | Status | Proposed |
 | Decision Date | (fill when decided) |
-| Deciders | (who agreed to the outcome) |
+| Deciders | F2T Team |
 | Superseded By | (link, if applicable) |
 
 ## Problem and Context
 
-Farm2Table aims to make agricultural sensor data intuitive to explore through an interactive map, sensor information panels, and time-series visualizations. Users should be able to select sensors, inspect the recordings, and compare.
-. 
+Farm2Table is a web app that aims to make agricultural sensor data simple to explore through an interactive map, sensor information panels, and time-series visualizations accessible through a physical kiosk located on farm property. Farm sensors include measures of soil moisture, sunlight, nitrogen levels, humidity, and many more, all of which is invaluable information for farmers making day-to-day decisions in their fields. Users should be able to select sensors, inspect the recordings, and compare.
+
 The team must select a frontend framework to establish a consistent architecture for these interactive features. React, and Vue are potential options, both offering different approaches to component development and state management.
 
 This decision should be made before substantial frontend development begins. Switching frameworks later could require rewriting components, state management, integrations, and tests. Without an agreed-upon framework, we may adopt inconsistent patterns or introduce unnecessary architectural complexity.
+
 
 
 ## Options
@@ -42,12 +43,14 @@ Costs: Requires learning Vue's conventions and evaluating compatibility with the
 
 
 
-### Option D: Do Nothing
+### Option C: Do Nothing
+
 Proceed without selecting a frontend framework.
 
-Benefits: Avoids spending immediate development time evaluating alternatives.
+Benefits: Avoids spending immediate development time evaluating alternatives. 
 
 Costs: If no framework has been selected, inconsistent implementation patterns or an unsuitable initial choice could require later unnecessary rework.
+
 
 ## Analysis
 
@@ -68,24 +71,22 @@ Changing frameworks after development could require rewriting components, updati
 
 Recommendation and Verification Plan
 
-I recommend Option A: React. React provides a flexible component architecture suitable for coordinating the interactive map, station information, and time-series visualizations. Its ecosystem also offers a range of tools for implementing and testing these features.
+I recommend Option A: React. Out of React and Vue, the team has more experience with React. React provides a flexible component architecture suitable for coordinating the interactive map, station information, and time-series visualizations. Its ecosystem also offers a range of tools for implementing and testing these features.
 
 We should verify the decision by:
+Integration: Build a prototype connecting a map selection to station details and a time-series chart. If we are unable to get relevant information to display properly, we will consider it a failure.
+State Management: Confirm that changing stations, sensors, and date ranges updates the correct components. If states do not change, or change inconsistently, we will consider it a failure.
+Performance: Test representative map and chart interactions with sample sensor data. If users cannot interact with the map and charts as intended, we will consider it a failure.
+Compatibility: Verify that the selected mapping and charting libraries work with the framework. If any functionality breaks as a result of the UI, we will consider it a failure.
 
-Integration: Build a prototype connecting a map selection to station details and a time-series chart.
-
-State Management: Confirm that changing stations, sensors, and date ranges updates the correct components.
-
-Performance: Test representative map and chart interactions with sample sensor data.
-
-Compatibility: Verify that the selected mapping and charting libraries work with the framework.
-
-If the prototype has significant integration problems or if the team has more experience with another framework, we should reconsider before beginning substantial development.
+If we are unable to complete any one of these goals, integration, state management, performance, or compatibility, we should reevaluate our decision by deciding if the failures come from human error on our side, or a lack of functionality for our goals on React’s side. All four of these steps are crucial measures that we need to ensure work properly before development, so they will need to be functioning correctly before a decision should be finalized.
 
 
 Delegation and Validation
 
-- **What you handed to AI tools** on this decision, whether that was the analysis, the prototype, the tests, or the writing.
+- **What you handed to AI tools** on this decision, whether that was the analysis, the prototype, the tests, or the writing:
+  
+  I did not hand anything to AI
 - **What checks made that reasonable**: tests, CI, review gates, a staging environment, a rollback path. Name the ones that actually exist in your repo, not the ones you intend to build.
 - **Where you stopped and validated the result yourself, and why those points.** If this decision is hard to reverse, say what you personally checked before committing to it.
 
