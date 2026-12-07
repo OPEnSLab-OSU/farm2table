@@ -2,7 +2,7 @@
 
 This document explains how team members contribute to the Farm2Table Capstone project.
 
-The project is currently in the planning and setup phase. Development tools and technical requirements will be updated as the team makes decisions.
+The project is currently in active development using React, Vite, Node.js, Express, and MongoDB.
 
 ## Issues & Planning
 
@@ -13,16 +13,15 @@ The project is currently in the planning and setup phase. Development tools and 
 
 ## Commit Messages
 
-- Write short, descriptive commit messages that explain the changes.
+- Write short, descriptive commit messages that explain the changes and why.
 - Suggested format: `type: description`.
+- Reference related Github Issues when applicable.
 
 Examples:
 - `feat: add sensor station markers`
 - `fix: correct map display`
 - `docs: update README`
 - `test: add API tests`
-
-- Reference related GitHub Issues when applicable.
 
 ## Code Style, Linting & Formatting
 
@@ -31,21 +30,71 @@ Examples:
 - Avoid unnecessary complexity and unrelated changes.
 - The team has not finalized the technology stack, formatter, or linter.
 - Once selected, the Quality Owner will document the configuration files and local linting commands here.
+- Keep frontend components reusable and backend logic separated by responsibility.
 
-## Testing
+Run frontend linting:
 
-Automated testing is configured using Node.js's built-in test runner.
+```bash
+npm run lint -w frontend
+```
 
-To run tests locally:
+The Quality Owner is responsible for maintaining code quality standards and linting configuration.
+
+## Local Development
+
+Install dependencies from the repository root:
 
 ```bash
 npm install
+```
+
+Configure backend environment variables:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Obtain authorized MongoDB credentials from a team member.
+
+Start the development environment:
+
+```bash
+npm run dev
+```
+
+See `README.md` for complete setup instructions.
+
+## Testing
+
+Automated testing uses Node.js's built-in test runner.
+
+Run automated tests from the repository root:
+
+```bash
 npm test
 ```
 
-Current tests are located in `tests/coordinates.test.js` and validate station coordinates.
+Run backend tests specifically:
 
-Contributors should run tests before opening a pull request and add or update tests when changing relevant functionality.
+```bash
+npm test -w backend
+```
+
+Current automated tests include:
+
+- `tests/coordinates.test.js`: station coordinate validation.
+- `backend/tests/translate.test.js`: sensor data translation, timestamp normalization, sensor discovery, measurement values, and unit parsing.
+
+Check frontend linting and build:
+
+```bash
+npm run lint -w frontend
+npm run build -w frontend
+```
+
+Contributors should run relevant tests before opening a pull request and add or update tests when modifying existing functionality.
+
+Frontend behavior should also be manually tested when changing user interface components or interactions.
 
 ## Definition of Done
 
@@ -61,13 +110,16 @@ A contribution is considered complete when:
 ## Quality Checks
 
 | Check | Status |
-|---|---|
+| --- | --- |
 | Automated tests | Implemented |
+| Backend unit tests | Implemented |
 | GitHub Actions CI | Implemented |
 | Code review | Conducted through pull requests |
-| Linting | Not configured yet |
-| Security scanning | Not configured yet |
-| Continuous Deployment | Not configured yet |
+| Frontend linting | Configured using Oxlint |
+| Frontend build | Configured using Vite |
+| Automated frontend tests | Not configured |
+| Automated security scanning | Not configured |
+| Continuous Deployment | Pending verification |
 
 All contributors should check that CI passes before merging pull requests.
 
@@ -93,6 +145,10 @@ All contributors should check that CI passes before merging pull requests.
 - Proposed policy: At least one other team member should approve a pull request before merging.
 - Proposed review turnaround: Within two working days.
 - Do not merge changes with unresolved review comments or failing required checks.
+- Resolve review comments and failing required checks before merging.
+- Deployment, database schema, authentication, and security changes require particular attention during review.
+- Test changes locally or in an available staging environment before merging into `main`.
+- Avoid direct pushes to `main`.
 
 The team will confirm PR approval requirements and review turnaround expectations before adopting these policies.
 
@@ -112,6 +168,12 @@ The workflow:
 
 The team has verified that CI passes with valid code and fails when an intentional defect is introduced.
 
+Frontend linting and build commands are available locally but are not currently included as separate CI steps.
+
+Production deployment and automated deployment configuration must be verified by the Deployment Owner.
+
+Deployment and rollback procedures are documented in `docs/design.md` once confirmed.
+
 Continuous Deployment (CD) has not been implemented yet.
 
 ## Security & Secrets
@@ -127,20 +189,34 @@ Continuous Deployment (CD) has not been implemented yet.
 ## Documentation Expectations
 
 - Update `README.md` when setup or usage instructions change.
+- Update `docs/requirements.md` when requirements or implementation status changes.
+- Update `docs/design.md` when architecture, interfaces, or deployment procedures change.
+- Maintain `docs/risks.md` as the central risk register.
 - Document significant technical decisions using RFCs in `docs/rfcs/`.
-- Update relevant documentation when adding or modifying features.
-- Use comments to explain code that is not immediately clear.
-- The Documentation Owner is responsible for keeping project documentation current.
-- The AI Coordinator is responsible for maintaining `AGENTS.md`.
+- Record individual contributions in sprint notes.
+- Track design work through the team's shared Figma files.
+- Store meeting notes, presentations, partner agreements, and other non-code deliverables in the team's shared documents outside the repository.
+- Link non-code contributions from GitHub Issues or sprint notes when applicable.
+- Do not commit confidential partner information.
+
+The Documentation Owner is responsible for maintaining project documentation.
+
+The AI Coordinator is responsible for maintaining `AGENTS.md`.
 
 ## Release Process
 
 - The Quality Owner oversees release quality and ensures the Definition of Done is satisfied.
 - The Deployment Owner manages deployment environments and deployment procedures.
 - The planned hosting target is OPEnS Lab infrastructure associated with farm2table.com, coordinated with Sarvesh.
-- The deployment configuration, approval, and release process have not been finalized.
-- Before the first release, the team will document versioning, release tags, deployment steps, and rollback procedures.
+- Verify automated tests, frontend linting, and build results before releasing.
+- Review changes and test them locally or in staging before production deployment.
+- Record the commit associated with each production release.
+- Verify application availability and API health following deployment.
+- Document the deployment and rollback procedures in `docs/design.md`.
+- If a release fails, follow the confirmed rollback procedure to restore the previous working version.
 - Releases should be tested before being demonstrated to the project partner.
+
+The Deployment Owner must confirm the production URL, deployment workflow, and rollback procedures.
 
 ## Support & Contact
 
