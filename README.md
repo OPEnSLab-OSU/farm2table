@@ -15,16 +15,19 @@ Checkpoint 2: Active Development
 - Latest sensor measurements.
 - Interactive time-series charts using Plotly.
 - Historical data retrieval and timeline selection.
+- Device-level visualization of all available sensor graphs.
+- Cross-station comparison with selectable, side-by-side graphs.
+- PNG graph export.
 - Backend API endpoints.
-- Cross-station data comparison.
 - Automated tests and GitHub Actions CI.
 
 ### Planned Features
 
 - Interactive geographic map.
 - Detailed station dashboards.
+- Advanced graph comparison with multiple sensor readings on shared axes.
 - Additional sensor metadata visualization.
-- Measurement data export.
+- CSV measurement data export.
 - Performance optimization for large datasets.
 
 ## Technology Stack
