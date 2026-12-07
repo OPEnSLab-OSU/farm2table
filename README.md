@@ -5,11 +5,45 @@ from Ear2Earth to retrieve agricultural sensor data, but does
 not inherit or extend the Ear2Earth application codebase.
 
 ## Status
-Checkpoint 1: scaffold only. No product features yet.
+Checkpoint 2: Active Development
+
+### Implemented Features
+
+- MongoDB database integration.
+- Station selection.
+- Dynamic sensor discovery and selection.
+- Latest sensor measurements.
+- Interactive time-series charts using Plotly.
+- Historical data retrieval and timeline selection.
+- Backend API endpoints.
+- Automated tests and GitHub Actions CI.
+
+### Planned Features
+
+- Interactive geographic map.
+- Detailed station dashboards.
+- Cross-station data comparison.
+- Additional sensor metadata visualization.
+- Measurement data export.
+- Performance optimization for large datasets.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite |
+| Data Visualization | Plotly.js |
+| Backend | Node.js, Express |
+| Database | MongoDB |
+| Testing | Node.js Test Runner |
+| Linting | Oxlint |
+| CI | GitHub Actions |
 
 ## Prerequisites
 - Node.js
 - Git
+- npm
+- Authorized access to the MongoDB database
   
 ## Quickstart
 1. Clone the repository and enter it:
@@ -46,24 +80,52 @@ Checkpoint 1: scaffold only. No product features yet.
 
 ## Environment variables
  
-Defined in `backend/.env.example`. Copy it to `backend/.env`; the real `.env` is git-ignored and must never be committed.
+Environment variables are defined in
+`backend/.env.example`.
+
+| Variable | Description |
+|---|---|
+| `MONGODB_URI` | MongoDB connection string |
+| `MONGODB_DB` | MongoDB database name |
+
+The actual `backend/.env` file is excluded from
+version control and must never be committed.
+
+Database credentials must not be shared publicly or
+exposed to the frontend.
 
 ## Project structure
- 
+
 | Path | Contents |
 |---|---|
-| `src/` | Application code (scaffold: `coordinates.js`) |
-| `tests/` | Automated tests |
-| `backend/` | Backend configuration (`.env.example`) |
-| `frontend/` | React + Vite app |
-| `scripts/` | Dev tooling (`dev.mjs` starts the backend and frontend together) |
-| `docs/` | Living docs: requirements, design, risks |
-| `.github/workflows/ci.yml` | CI: runs the tests on every pull request |
+| `frontend/` | React and Vite frontend application |
+| `frontend/src/components/` | Sensor menu, charts, and timeline selector |
+| `backend/` | Express API and backend configuration |
+| `backend/src/db/` | MongoDB connection, queries, and data translation |
+| `backend/src/routes/` | API route handlers |
+| `backend/tests/` | Backend unit tests |
+| `src/` | Shared utility code |
+| `tests/` | Automated tests for utility code and sample data |
+| `data/` | Sample and synthetic sensor datasets |
+| `scripts/` | Local development tooling |
+| `docs/` | Project documentation, RFCs, and sprint notes |
+| `.github/workflows/` | GitHub Actions CI configuration |
  
 ## Documentation
- 
+
 - [Requirements](docs/requirements.md)
-- [Design](docs/design.md)
-- [Risks](docs/risks.md)
-- [Contributing](CONTRIBUTING.md)
-- [AI context file](AGENTS.md)
+- [System Design](docs/design.md)
+- [Risk Register](docs/risks.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [AI Agent Guidelines](AGENTS.md)
+
+## Contributing
+
+All contributors should follow the development and
+review guidelines described in CONTRIBUTING.md.
+
+Changes should be submitted through pull requests
+and reviewed before merging into main.
+
+Never commit database credentials, environment files,
+or generated dependencies.
