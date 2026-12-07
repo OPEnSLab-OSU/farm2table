@@ -1,7 +1,7 @@
 # Farm2Table — Requirements
 
-**Project:** Farm2Table — Interactive IoT WebApp for Agriculture and Education  
-**Status:** Active Development - Repo Checkpoint 2
+**Project:** Farm2Table — Interactive IoT WebApp for Agriculture and Education\
+**Status:** Active Development - Repo Checkpoint 2\
 **Last Updated:** 2026-12-06
 
 ## 1. Problem Statement
